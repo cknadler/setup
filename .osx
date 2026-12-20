@@ -36,9 +36,6 @@ defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool false
 # Auto-quit printer app when print jobs complete
 defaults write com.apple.print.PrintingPrefs "Quit When Finished" -bool true
 
-# Disable the "Are you sure you want to open this application?" dialog
-defaults write com.apple.LaunchServices LSQuarantine -bool false
-
 # Disable Resume system-wide (don't reopen windows when an app launches)
 defaults write com.apple.systempreferences NSQuitAlwaysKeepsWindows -bool false
 
@@ -111,11 +108,6 @@ defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"
 # Avoid creating .DS_Store files on network or USB volumes
 defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
 defaults write com.apple.desktopservices DSDontWriteUSBStores     -bool true
-
-# Disable disk image (.dmg) checksum verification
-defaults write com.apple.frameworks.diskimages skip-verify        -bool true
-defaults write com.apple.frameworks.diskimages skip-verify-locked -bool true
-defaults write com.apple.frameworks.diskimages skip-verify-remote -bool true
 
 # No warning when emptying Trash
 defaults write com.apple.finder WarnOnEmptyTrash -bool false
