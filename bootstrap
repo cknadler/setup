@@ -3,26 +3,44 @@
 # bootstrap — install a mac dev environment.
 #
 # Usage:
-#   bootstrap                  Interactive: ask machine type, then optional extras.
-#   bootstrap --all            Non-interactive: run every core step (in scope).
-#   bootstrap --only S1,S2     Run only the named steps (comma-separated).
-#   bootstrap --doctor         Read-only: report current state. Installs nothing.
-#   bootstrap --force          Re-run steps even if marked completed.
-#   bootstrap --help           Show this help.
+#   ./bootstrap [FLAGS]
 #
-# Interactive flow:
-#   Asks "work or personal?" — both run every core step (no per-step prompts).
-#   A personal machine also gets Brewfile.home plus y/n prompts for music
-#   production, games (Dungeon Crawl), and media apps.
+# With no flags, runs interactively: it asks whether this is a "work" or
+# "personal" machine and installs accordingly (see "Interactive flow" below).
+# Every step is idempotent, so re-running is safe — completed steps are skipped.
 #
-# Core steps (run on every machine; also the --all set):
-#   xcode homebrew brewfile claude chezmoi marta vim_anywhere bindings osx
+# Flags:
+#   --all            Non-interactive. Run every core step; skip the personal
+#                    extras and all prompts. Good for an unattended setup.
+#   --only S1,S2     Run only the named steps (comma-separated). Always re-runs
+#                    them, even if marked completed.
+#   --doctor         Read-only. Report what's installed vs. missing, then exit.
+#                    Changes nothing — safe to run anytime.
+#   --force          Re-run steps even if marked completed in the state file.
+#   --help, -h       Show this help.
 #
-# Extra steps (personal interactive flow, or via --only):
-#   brewfile_home brewfile_music brewfile_media crawl
+# Interactive flow (no flags) — "work or personal?":
+#   work      → every core step, nothing else.
+#   personal  → every core step + Brewfile.home, then y/n prompts for:
+#               music production apps, games (Dungeon Crawl), media apps.
 #
-# Logs every run to ~/.local/state/setup/bootstrap-<date>.log
-# State file at ~/.local/state/setup/completed tracks finished steps.
+# Steps:
+#   core  (every machine / --all):   xcode homebrew brewfile claude chezmoi
+#                                    marta vim_anywhere bindings osx
+#   extra (personal flow / --only):  brewfile_home brewfile_music
+#                                    brewfile_media crawl
+#
+# Examples:
+#   ./bootstrap                      # interactive setup (asks work/personal)
+#   ./bootstrap --all                # non-interactive: core steps only
+#   ./bootstrap --doctor             # what's installed vs. missing? (read-only)
+#   ./bootstrap --only brewfile      # re-install Homebrew packages
+#   ./bootstrap --only bindings,osx  # re-apply macOS hotkeys + defaults
+#   ./bootstrap --only crawl         # install Dungeon Crawl
+#   ./bootstrap --force              # re-run everything, ignoring saved state
+#
+# Logs:  ~/.local/state/setup/bootstrap-<timestamp>.log
+# State: ~/.local/state/setup/completed  (finished steps; delete a line to re-run)
 
 set -uo pipefail
 
@@ -62,7 +80,10 @@ FORCE=false
 ###
 
 usage() {
-  sed -n '3,25p' "$0" | sed 's/^# \{0,1\}//'
+  # Print the leading comment block (the doc header) with the "# " stripped.
+  # Starts after the shebang and stops at the first non-comment line, so the
+  # help text tracks the header automatically — no hardcoded line range.
+  awk 'NR>2 && /^#/ {sub(/^# ?/, ""); print; next} NR>2 {exit}' "$0"
 }
 
 while (( $# > 0 )); do
