@@ -12,7 +12,6 @@ cask 'vlc'
 cask 'discord'
 cask 'synology-drive'
 cask 'musicbrainz-picard'
-cask 'qbittorrent'
 cask 'nordvpn'
 
 # audio ripping

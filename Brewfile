@@ -14,13 +14,14 @@ brew 'chezmoi'
 
 # dev
 brew 'neovim'
+brew 'tree-sitter-cli' # nvim-treesitter compiles parsers with it
 brew 'ripgrep'
 brew 'mise'
 brew 'fzf'
 brew 'git-delta'
 brew 'tmux'
 brew 'git-extras'
-brew 'pcre'
+brew 'pcre2'
 brew 'gh'             # GitHub CLI; Claude Code uses for PR workflow
 brew 'jq'             # JSON processor
 brew 'yq'             # YAML processor
@@ -54,7 +55,7 @@ cask 'font-jetbrains-mono'
 cask 'alfred'
 cask 'google-chrome'
 cask '1password'
-cask 'macvim'
+cask 'macvim-app'
 cask 'rectangle'
 cask 'marta'
 
