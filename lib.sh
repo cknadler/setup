@@ -174,7 +174,7 @@ _brew_bundle() {
   local path="$ROOT/$file"
   [[ -f "$path" ]] || { log_error "Brewfile not found: $path"; return 1; }
   log_info "brew bundle --file=$file"
-  if brew bundle --file="$path" --no-lock; then
+  if brew bundle --file="$path"; then
     log_ok "brew bundle ($file) clean"
   else
     log_warn "brew bundle ($file) had failures; check 'brew bundle check --file=$path'"

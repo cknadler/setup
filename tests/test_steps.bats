@@ -28,6 +28,8 @@ load test_helper
   run step_brewfile
   [ "$status" -eq 0 ]
   assert_called 'brew bundle --file=.*Brewfile'
+  # Homebrew removed this flag and errors on it; the shim would accept it.
+  assert_not_called '--no-lock'
 }
 
 @test "step_brewfile_home invokes brew bundle with Brewfile.home" {

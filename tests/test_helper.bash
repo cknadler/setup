@@ -43,7 +43,7 @@ setup() {
 # Convenience: assert SHIM_CALLS has at least one line matching a pattern.
 assert_called() {
   local pattern=$1
-  grep -qE "$pattern" "$SHIM_CALLS" || {
+  grep -qE -- "$pattern" "$SHIM_CALLS" || {
     echo "expected a shim call matching: $pattern"
     echo "actual calls:"
     cat "$SHIM_CALLS"
@@ -54,7 +54,7 @@ assert_called() {
 # Convenience: assert SHIM_CALLS has NO matching lines.
 assert_not_called() {
   local pattern=$1
-  if grep -qE "$pattern" "$SHIM_CALLS"; then
+  if grep -qE -- "$pattern" "$SHIM_CALLS"; then
     echo "did not expect a shim call matching: $pattern"
     echo "actual calls:"
     cat "$SHIM_CALLS"
