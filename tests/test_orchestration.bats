@@ -91,6 +91,13 @@ load test_helper
   [[ "$output" == *"already completed"* ]]
 }
 
+@test "bootstrap failure hint lists failed steps comma-separated" {
+  export SHIM_EXIT_DEFAULTS=1
+  run /bin/bash "$REPO/bootstrap" --only marta,bindings
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"--only marta,bindings after fixing"* ]]
+}
+
 # Pre-mark the core steps (and brewfile_home for personal) so the interactive
 # flow exercises selection without actually installing anything.
 _mark_core_done() {

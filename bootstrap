@@ -263,6 +263,6 @@ if (( ${#failures[@]} == 0 )); then
   log_ok "bootstrap complete: ${#STEPS_TO_RUN[@]} step(s) ran successfully"
 else
   log_warn "bootstrap finished with failures: ${failures[*]}"
-  log_info "see $BOOTSTRAP_LOG for details; re-run with --only ${failures[*]// /,} after fixing"
+  log_info "see $BOOTSTRAP_LOG for details; re-run with --only $(IFS=,; echo "${failures[*]}") after fixing"
   exit 1
 fi
