@@ -17,10 +17,9 @@ Bootstrap a fresh macOS dev environment.
 - `.osx` — `defaults write` customizations; run last (some changes
   require a restart).
 - `Makefile` — `make test`, `make lint`, `make doctor`, `make all`.
-- `tests/` — bats-core test suite (63 tests) using PATH-shim mocks under
+- `tests/` — bats-core test suite using PATH-shim mocks under
   `tests/fixtures/bin/`. Tests source `lib.sh` directly and exercise step
   functions with isolated `$HOME` and stubbed subprocess calls.
-- `colors/` — terminal color theme assets.
 
 ## Usage
 
@@ -79,18 +78,3 @@ via `SHIM_EXIT_<NAME>` / `SHIM_STDOUT_<NAME>` env vars.
 [`cknadler/dotfiles`](https://github.com/cknadler/dotfiles) — chezmoi-managed
 dotfiles. `bootstrap` runs `chezmoi init` against that repo as part of the
 `chezmoi` step.
-
-## Status
-
-- Stage 1 ✅ — cleanup, `.osx` prune
-- Stage 2 ✅ — Claude Code CLI install + AI tooling Brewfile entries
-- Stage 3 ✅ — bootstrap restructured into idempotent step functions,
-  CLI flags, logging, state tracking, bats tests, shellcheck
-- Stage 4 ✅ — `step_bindings` automates Mission Control space-switching
-  hotkeys, Spotlight unbind, and Spotlight privacy folders
-- Stage 5 ✅ — READMEs rewritten, Makefile shortcuts (`make brew`,
-  `make defaults`), sanity passes green
-- v2 (deferred) — TPM-shaped slash commands + agents under `dot_claude/`
-- Stage 6 (tail) — `dot_crawlrc` refresh
-
-See `PLAN.md` in the parent workspace for the full roadmap.
